@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/cadastro-meraki-patriani", "destination": "/cadastro-morador" },
+    { "source": "/cadastro-portal-jardim-das-petunias", "destination": "/cadastro-morador" },
+    { "source": "/cadastro-recantos-dos-jacarandas", "destination": "/cadastro-morador" },
+    { "source": "/cadastro-residencial-monterey", "destination": "/cadastro-morador" }
+  ],
   "redirects": [
     { "source": "/politica-de-privacidade", "destination": "/privacidade.html", "permanent": true },
     { "source": "/planos", "destination": "/", "permanent": true },

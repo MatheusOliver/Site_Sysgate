@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de morador | Sysgate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Página escondida: acessada só pelo link de cada condomínio -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="icon" href="assets/sysgate.ico" type="image/x-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body class="signup-page">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="14" r="3.5"/></symbol>
+    </svg>
+
+    <div class="page-wrap">
+      <header class="simple-header">
+        <div class="nav">
+          <div class="nav-left">
+            <img src="assets/logo-sysgate-light.png" alt="Sysgate" width="520" height="103" />
+          </div>
+        </div>
+      </header>
+
+      <main class="signup">
+        <div class="page-hero signup-hero">
+          <div class="partner">
+            <img src="assets/parceiro-filipe-reis.png" width="520" height="529" alt="Filipe Reis, Síndico Profissional" />
+            <div class="partner-text">
+              <strong>Filipe Reis</strong>
+              <small>Síndico Profissional</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="signup-body">
+          <!-- Link inválido -->
+          <div class="signup-state" id="stateInvalid" hidden>
+            <svg class="icon" width="28" height="28"><use href="#i-alert"/></svg>
+            <h2>Link inválido</h2>
+            <p>Este link de cadastro não existe ou foi desativado. Peça o link correto à portaria ou ao síndico.</p>
+          </div>
+
+          <!-- Sucesso -->
+          <div class="signup-state signup-state-ok" id="stateDone" hidden>
+            <svg class="icon" width="28" height="28"><use href="#i-check-circle"/></svg>
+            <h2>Cadastro enviado</h2>
+            <p>Pronto! Seus dados já estão no sistema do condomínio.</p>
+          </div>
+
+          <form class="form-card" id="signupForm" novalidate>
+            <div class="form-head">
+              <div class="eyebrow" id="condoName">Cadastro de morador</div>
+              <h1>Faça seu cadastro</h1>
+              <p>Preencha seus dados para ser cadastrado no novo sistema de portaria do seu condomínio.</p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Foto do rosto</span>
+              <div class="photo-field">
+                <div class="photo-preview" id="photoPreview" aria-hidden="true">
+                  <svg class="icon" width="30" height="30"><use href="#i-user"/></svg>
+                </div>
+                <div class="photo-actions">
+                  <label class="btn btn-ghost btn-sm" for="foto" id="photoBtnLabel">
+                    <svg class="icon" width="15" height="15"><use href="#i-camera"/></svg>
+                    <span id="photoBtnText">Tirar ou escolher foto</span>
+                  </label>
+                  <input id="foto" name="foto" type="file" accept="image/*" class="visually-hidden" />
+                  <p class="field-help">Foto de frente, com o rosto bem visível e sem óculos escuros ou boné. Ela é usada no reconhecimento facial da portaria.</p>
+                </div>
+              </div>
+              <p class="field-error" data-for="foto"></p>
+            </div>
+
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required maxlength="120" />
+              <p class="field-error" data-for="nome"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" />
+              <p class="field-error" data-for="email"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="bloco">Bloco</label>
+                <input id="bloco" name="bloco" type="text" required maxlength="20" />
+                <p class="field-error" data-for="bloco"></p>
+              </div>
+              <div class="field">
+                <label for="ap">Apartamento</label>
+                <input id="ap" name="ap" type="text" required maxlength="20" />
+                <p class="field-error" data-for="ap"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="celular">Celular</label>
+              <input id="celular" name="celular" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(19) 99999-9999" required />
+              <p class="field-error" data-for="celular"></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Tipo de morador</legend>
+              <div class="choice-group">
+                <label class="choice"><input type="radio" name="tipo" value="PROPRIETARIO" required /><span>Proprietário</span></label>
+                <label class="choice"><input type="radio" name="tipo" value="INQUILINO" /><span>Inquilino</span></label>
+                <label class="choice"><input type="radio" name="tipo" value="FUNCIONARIO" /><span>Funcionário</span></label>
+              </div>
+              <p class="field-error" data-for="tipo"></p>
+            </fieldset>
+
+            <div class="field">
+              <label class="consent">
+                <input type="checkbox" name="consent" required />
+                <span>Autorizo o uso destes dados para meu cadastro no condomínio, conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+              </label>
+              <p class="field-error" data-for="consent"></p>
+            </div>
+
+            <p class="form-alert" id="formAlert" role="alert" hidden></p>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Enviar cadastro</button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const SUPABASE_URL = "https://ennxcfpgqwlgzydpvzyi.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVubnhjZnBncXdsZ3p5ZHB2enlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEyNjgzODAsImV4cCI6MjA3Njg0NDM4MH0.pKRZ25qjzboTwcRzm0CqfdzUN6KktbuU_bTeS159qKk";
+
+      // Endereço de cada condomínio -> token do link (rewrites no vercel.json)
+      const LINKS = {
+        "/cadastro-meraki-patriani": "cd5894b22c823131",
+        "/cadastro-portal-jardim-das-petunias": "240924dab6ed4206",
+        "/cadastro-recantos-dos-jacarandas": "70c4ded0cf2e7583",
+        "/cadastro-residencial-monterey": "baa884a3137acd45",
+      };
+      const path = location.pathname.replace(/\/$/, "").toLowerCase();
+      const token = LINKS[path] || new URLSearchParams(location.search).get("c") || "";
+      const form = document.getElementById("signupForm");
+      const alertBox = document.getElementById("formAlert");
+      const submitBtn = document.getElementById("submitBtn");
+
+      const rpc = async (fn, body) => {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      };
+
+      const showOnly = (id) => {
+        form.hidden = true;
+        document.getElementById(id).hidden = false;
+      };
+
+      // Confere o link e mostra o nome do condomínio
+      form.hidden = true;
+      (token ? rpc("public_signup_condominium", { p_token: token }) : Promise.resolve(null))
+        .then((nome) => {
+          if (!nome) return showOnly("stateInvalid");
+          document.getElementById("condoName").textContent = nome;
+          form.hidden = false;
+        })
+        .catch(() => showOnly("stateInvalid"));
+
+      // Máscara do celular: (19) 99999-9999
+      const celular = document.getElementById("celular");
+      celular.addEventListener("input", () => {
+        const d = celular.value.replace(/\D/g, "").slice(0, 11);
+        let v = d;
+        if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+        celular.value = v;
+      });
+
+      // Foto: mesmo padrão do portal (recorte quadrado central, JPEG < 400 KB)
+      const fotoInput = document.getElementById("foto");
+      const photoPreview = document.getElementById("photoPreview");
+      let fotoBlob = null;
+      let fotoUrlEnviada = null;
+
+      const canvasParaBlob = (canvas, quality) =>
+        new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+
+      const prepararFoto = async (file) => {
+        const bmp = await createImageBitmap(file);
+        const lado = Math.min(bmp.width, bmp.height);
+        const saida = Math.min(lado, 1024);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = saida;
+        canvas
+          .getContext("2d")
+          .drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, saida, saida);
+        let quality = 0.92;
+        let blob = await canvasParaBlob(canvas, quality);
+        while (blob.size > 400 * 1024 && quality > 0.5) {
+          quality -= 0.07;
+          blob = await canvasParaBlob(canvas, quality);
+        }
+        return blob;
+      };
+
+      fotoInput.addEventListener("change", async () => {
+        const file = fotoInput.files[0];
+        if (!file) return;
+        setError("foto", "");
+        try {
+          fotoBlob = await prepararFoto(file);
+          fotoUrlEnviada = null;
+          photoPreview.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(fotoBlob);
+          img.alt = "";
+          photoPreview.appendChild(img);
+          photoPreview.classList.add("has-photo");
+          document.getElementById("photoBtnText").textContent = "Trocar foto";
+        } catch {
+          fotoBlob = null;
+          setError("foto", "Não foi possível ler esta foto. Tente outra (JPG ou PNG).");
+        }
+      });
+
+      const enviarFoto = async () => {
+        if (fotoUrlEnviada) return fotoUrlEnviada;
+        const caminho = `cadastro-link/${crypto.randomUUID()}.jpg`;
+        const res = await fetch(`${SUPABASE_URL}/storage/v1/object/resident-photos/${caminho}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "image/jpeg",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: fotoBlob,
+        });
+        if (!res.ok) throw new Error("upload " + res.status);
+        fotoUrlEnviada = `${SUPABASE_URL}/storage/v1/object/public/resident-photos/${caminho}`;
+        return fotoUrlEnviada;
+      };
+
+      const setError = (name, msg) => {
+        const el = form.querySelector(`.field-error[data-for="${name}"]`);
+        el.textContent = msg || "";
+        const input = form.elements[name];
+        if (input && input.setAttribute) input.setAttribute("aria-invalid", msg ? "true" : "false");
+      };
+
+      const validate = (data) => {
+        const errors = {};
+        if (!fotoBlob) errors.foto = "Envie uma foto do rosto.";
+        if (data.nome.trim().split(/\s+/).length < 2) errors.nome = "Informe nome e sobrenome.";
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) errors.email = "Informe um e-mail válido.";
+        if (!data.bloco.trim()) errors.bloco = "Informe o bloco.";
+        if (!data.ap.trim()) errors.ap = "Informe o apartamento.";
+        const digits = data.celular.replace(/\D/g, "");
+        if (digits.length < 10 || digits.length > 11) errors.celular = "Informe o celular com DDD.";
+        if (!data.tipo) errors.tipo = "Selecione o tipo de morador.";
+        if (!data.consent) errors.consent = "É preciso autorizar para continuar.";
+        return errors;
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.hidden = true;
+        const data = Object.fromEntries(new FormData(form));
+        const errors = validate(data);
+        ["foto", "nome", "email", "bloco", "ap", "celular", "tipo", "consent"].forEach((n) => setError(n, errors[n]));
+        const first = Object.keys(errors)[0];
+        if (first) {
+          const el = form.elements[first];
+          (el.length ? el[0] : el).focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando…";
+        try {
+          const fotoUrl = await enviarFoto();
+          const result = await rpc("public_register_resident", {
+            p_token: token,
+            p_nome: data.nome,
+            p_email: data.email,
+            p_bloco: data.bloco,
+            p_ap: data.ap,
+            p_celular: data.celular,
+            p_tipo: data.tipo,
+            p_foto_url: fotoUrl,
+          });
+          if (result && result.ok) {
+            showOnly("stateDone");
+            window.scrollTo({ top: 0 });
+            return;
+          }
+          alertBox.textContent = (result && result.erro) || "Não foi possível enviar. Tente novamente.";
+          alertBox.hidden = false;
+        } catch {
+          alertBox.textContent = "Falha de conexão. Verifique sua internet e tente novamente.";
+          alertBox.hidden = false;
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar cadastro";
+      });
+    </script>
+  </body>
+</html>

@@ -1529,6 +1529,406 @@ footer {
   gap: 12px;
 }
 
+/* ---------- Cadastro de morador (página por link) ---------- */
+
+/* foto do condomínio fixa ao fundo, escurecida para o texto ler bem */
+.signup-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent, rgba(10, 10, 11, 0.55)),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.5) 0%, rgba(10, 10, 11, 0.38) 40%, rgba(10, 10, 11, 0.8) 100%),
+    url("cadastro-condominio.jpg") center 68% / cover no-repeat fixed,
+    var(--bg);
+}
+
+.signup-page .simple-header {
+  background: rgba(10, 10, 11, 0.45);
+}
+
+/* título e texto dentro do cartão de vidro */
+.form-head {
+  padding-bottom: 22px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-head h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.form-head p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* selo de parceria com o síndico profissional */
+.partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding: 12px 22px 12px 12px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(10, 10, 11, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.partner img {
+  width: 96px;
+  height: auto;
+}
+
+.partner-text {
+  display: grid;
+  gap: 2px;
+}
+
+.partner-text strong {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #e9c46a;
+}
+
+.partner-text small {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.signup-hero {
+  max-width: 640px;
+  padding-bottom: 20px;
+}
+
+.signup-hero .partner {
+  margin-bottom: 0;
+}
+
+.signup-body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* vidro: blur do fundo + granulado leve + brilho na borda de cima */
+.form-card,
+.signup-state {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 17, 19, 0.58);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 40px 90px -30px rgba(0, 0, 0, 0.85);
+}
+
+.form-card::before,
+.signup-state::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .form-card,
+  .signup-state {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.form-card {
+  display: grid;
+  gap: 20px;
+  padding: 32px;
+}
+
+.form-card .field input[type="text"],
+.form-card .field input[type="email"],
+.form-card .field input[type="tel"] {
+  background: rgba(10, 10, 11, 0.55);
+}
+
+.form-card[hidden] {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field label,
+.field legend {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.field legend {
+  margin-bottom: 8px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"] {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.field input::placeholder {
+  color: var(--text-3);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--accent-text);
+}
+
+.field .field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.photo-field {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.photo-preview {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(10, 10, 11, 0.55);
+  color: var(--text-3);
+  font-size: 32px;
+  overflow: hidden;
+}
+
+.photo-preview.has-photo {
+  border: 2px solid var(--accent);
+  animation: fade-up 260ms var(--ease-out);
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-actions {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.photo-actions:focus-within .btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field-help {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.field-error {
+  min-height: 0;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.choice-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 8px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-strong);
+  font-size: 14.5px;
+  color: var(--text-2);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.choice:active span {
+  transform: scale(0.97);
+}
+
+.choice input:checked + span {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field .consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.consent input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-strong);
+  flex-shrink: 0;
+}
+
+.consent a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+.form-alert {
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.form-card .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.signup-state {
+  padding: 40px 32px;
+  text-align: center;
+  animation: fade-up 300ms var(--ease-out);
+}
+
+.signup-state[hidden] {
+  display: none;
+}
+
+.signup-state .icon {
+  margin: 0 auto 14px;
+  color: var(--accent-text);
+}
+
+.signup-state-ok .icon {
+  color: #4ade80;
+}
+
+.signup-state h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.signup-state p {
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .signup-page {
+    background-attachment: scroll;
+  }
+  .signup-body {
+    padding: 0 16px 72px;
+  }
+  .form-card {
+    padding: 24px 18px;
+  }
+  .choice-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- Aviso de cookies no tema escuro ---------- */
 
 body .cookie-consent {
