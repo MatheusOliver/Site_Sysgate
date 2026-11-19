@@ -1682,6 +1682,11 @@ footer {
   gap: 16px;
 }
 
+.field-group {
+  display: grid;
+  gap: 8px;
+}
+
 .field label,
 .field legend {
   font-size: 14px;

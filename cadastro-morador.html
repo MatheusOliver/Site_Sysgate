@@ -97,17 +97,20 @@
               <p class="field-error" data-for="email"></p>
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="bloco">Bloco</label>
-                <input id="bloco" name="bloco" type="text" required maxlength="20" />
-                <p class="field-error" data-for="bloco"></p>
+            <div class="field-group">
+              <div class="field-row">
+                <div class="field">
+                  <label for="bloco">Bloco</label>
+                  <input id="bloco" name="bloco" type="text" required maxlength="20" placeholder="Ex.: B ou 2" aria-describedby="blocoApHelp" />
+                  <p class="field-error" data-for="bloco"></p>
+                </div>
+                <div class="field">
+                  <label for="ap">Apartamento</label>
+                  <input id="ap" name="ap" type="text" required maxlength="20" placeholder="Ex.: 401" aria-describedby="blocoApHelp" />
+                  <p class="field-error" data-for="ap"></p>
+                </div>
               </div>
-              <div class="field">
-                <label for="ap">Apartamento</label>
-                <input id="ap" name="ap" type="text" required maxlength="20" />
-                <p class="field-error" data-for="ap"></p>
-              </div>
+              <p class="field-help" id="blocoApHelp">Exemplo: B/401 ou 2/401. Bloco no primeiro campo e apartamento no segundo.</p>
             </div>
 
             <div class="field">
