@@ -1687,6 +1687,63 @@ footer {
   gap: 8px;
 }
 
+/* atualização de cadastro (sem selo de parceria, em dois passos) */
+.signup-body.no-hero {
+  padding-top: clamp(28px, 6vw, 64px);
+}
+
+.form-step {
+  display: grid;
+  gap: 20px;
+}
+
+.form-step[hidden] {
+  display: none;
+}
+
+.form-found {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  background: rgba(74, 222, 128, 0.08);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.form-found .icon {
+  flex: none;
+  color: #4ade80;
+}
+
+.form-found-edit {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.form-found-edit:hover {
+  color: var(--text);
+}
+
+.field input[readonly] {
+  opacity: 0.6;
+}
+
+.field-optional {
+  font-weight: 400;
+  color: var(--text-3);
+}
+
 .field label,
 .field legend {
   font-size: 14px;
@@ -1747,6 +1804,17 @@ footer {
   display: flex;
   align-items: center;
   gap: 18px;
+}
+
+/* Foto travada até o cadastro ser encontrado (atualização de cadastro) */
+.photo-field.is-locked .photo-preview,
+.photo-field.is-locked .btn {
+  opacity: 0.45;
+}
+
+.photo-field.is-locked .btn {
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 .photo-preview {
