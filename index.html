@@ -203,10 +203,10 @@
             <div class="hero-visual">
               <figure class="window hero-window">
                 <div class="window-bar"><span class="window-url">portal.sysgate.com.br</span></div>
-                <img src="assets/screen-dashboard.jpg" width="1265" height="937" alt="Dashboard do síndico Sysgate" fetchpriority="high" />
+                <img src="assets/screen-dashboard-novo.jpg" width="1600" height="1000" alt="Dashboard do síndico Sysgate" fetchpriority="high" />
               </figure>
               <div class="phone hero-phone">
-                <img src="assets/app-morador-home.jpeg" width="1179" height="2556" alt="App Sysgate Morador" />
+                <img src="assets/app-morador-home-novo.jpg" width="590" height="1282" alt="App Sysgate Morador" />
               </div>
             </div>
           </div>
@@ -276,7 +276,9 @@
                   </details>
                 </div>
                 <div class="eco-visual eco-visual-wide">
-                  <img src="assets/screen-moradores.jpg" width="1600" height="1085" alt="Sistema de portaria Sysgate rodando no computador da portaria" loading="lazy" />
+                  <video id="portalVideo" width="1600" height="1000" muted loop playsinline preload="none" poster="assets/sysgate-portal.jpg" disablepictureinpicture aria-label="Telas do portal Sysgate: dashboard do síndico, Live, visitantes, moradores, encomendas, comunicados, tickets e estoque">
+                    <source src="assets/sysgate-portal.mp4" type="video/mp4" />
+                  </video>
                 </div>
               </article>
 
@@ -294,23 +296,18 @@
                 <div class="app-video">
                   <video
                     id="appVideo"
-                    width="960"
-                    height="960"
+                    width="1000"
+                    height="1100"
                     muted
                     loop
                     playsinline
                     preload="none"
-                    poster="assets/sysgate-app-morador.jpg"
-                    controlslist="nodownload noplaybackrate"
+                    poster="assets/sysgate-app-morador-telas.jpg"
                     disablepictureinpicture
-                    aria-label="Vídeo do app Sysgate Morador: cadastro de visitantes, cadastro de veículos e mensagens para a portaria"
+                    aria-label="Telas do app Sysgate Morador: início, encomendas, visitantes, veículos, reservas, assistente Sissia e perfil"
                   >
-                    <source src="assets/sysgate-app-morador.mp4" type="video/mp4" />
+                    <source src="assets/sysgate-app-morador-telas.mp4" type="video/mp4" />
                   </video>
-                  <button class="app-video-sound" id="appVideoSound" type="button" aria-pressed="false">
-                    <svg class="icon" width="15" height="15" id="appVideoSoundIcon"><use href="#i-volume-x"/></svg>
-                    <span id="appVideoSoundLabel">Ativar som</span>
-                  </button>
                 </div>
                 <details class="eco-more">
                   <summary>Ver recursos <svg class="icon" width="14" height="14"><use href="#i-plus"/></svg></summary>
@@ -359,10 +356,10 @@
                     >Conhecer o app de serviços <svg class="icon" width="14" height="14"><use href="#i-arrow-right"/></svg></a>
                   </details>
                 </div>
-                <div class="eco-visual eco-visual-phone">
-                  <div class="phone">
-                    <img src="assets/app-serviços-tickets.jpeg" width="590" height="1280" alt="App Sysgate Serviços - fila de chamados" loading="lazy" />
-                  </div>
+                <div class="eco-visual eco-visual-video">
+                  <video id="servicosVideo" width="1000" height="1100" muted loop playsinline preload="none" poster="assets/sysgate-app-servicos.jpg" disablepictureinpicture aria-label="Telas do app Sysgate Serviços: dashboard do síndico, tickets, detalhe do chamado, estoque, avisos e jornal de serviços">
+                    <source src="assets/sysgate-app-servicos.mp4" type="video/mp4" />
+                  </video>
                 </div>
               </article>
             </div>
@@ -484,11 +481,11 @@
               <figure class="window feature-visual reveal">
                 <div class="window-bar"><span class="window-url">portal.sysgate.com.br</span></div>
                 <div class="feature-shots" id="featureShots">
-                  <img class="is-active" src="assets/screen-visitantes.jpg" width="1600" height="1090" alt="Tela de visitantes dentro do condomínio no Sysgate" loading="lazy" />
-                  <img src="assets/screen-encomendas.jpg" width="1600" height="1097" alt="Tela de encomendas na portaria do Sysgate" loading="lazy" />
-                  <img class="shot-phone" src="assets/app-serviços-tickets.jpeg" width="590" height="1280" alt="Fila de chamados no app Sysgate Serviços" loading="lazy" />
-                  <img src="assets/screen-dashboard.jpg" width="1265" height="937" alt="Painel do síndico com visitantes, encomendas e alertas" loading="lazy" />
-                  <img src="assets/screen-moradores.jpg" width="1600" height="1085" alt="Cadastro de moradores e veículos no Sysgate" loading="lazy" />
+                  <img class="is-active" src="assets/screen-visitantes-novo.jpg" width="1600" height="900" alt="Tela de visitantes dentro do condomínio no Sysgate" loading="lazy" />
+                  <img src="assets/screen-encomendas-novo.jpg" width="1600" height="900" alt="Tela de encomendas na portaria do Sysgate" loading="lazy" />
+                  <img class="shot-phone" src="assets/app-servicos-tickets-novo.jpg" width="590" height="1282" alt="Fila de chamados no app Sysgate Serviços" loading="lazy" />
+                  <img src="assets/screen-dashboard-novo.jpg" width="1600" height="1000" alt="Painel do síndico com visitantes, encomendas e alertas" loading="lazy" />
+                  <img src="assets/screen-moradores-novo.jpg" width="1600" height="900" alt="Cadastro de moradores e veículos no Sysgate" loading="lazy" />
                 </div>
               </figure>
             </div>
@@ -510,23 +507,23 @@
               <video
                 id="demoVideo"
                 class="demo-video-player"
-                width="1920"
-                height="1080"
+                width="1600"
+                height="1000"
                 muted
                 loop
                 playsinline
                 controls
                 preload="none"
-                poster="assets/sysgate-demo-encomenda.jpg"
+                poster="assets/sysgate-portal.jpg"
                 controlslist="nodownload noplaybackrate"
                 disablepictureinpicture
-                aria-label="Vídeo de demonstração do Sysgate: encomenda registrada no portal da portaria, aviso no app do morador e retirada com QR Code"
+                aria-label="Tour pelas telas do Sysgate: portal da portaria e do síndico, app do morador e app de serviços"
               >
-                <source src="assets/sysgate-demo-encomenda.mp4" type="video/mp4" />
+                <source src="assets/sysgate-tour.mp4" type="video/mp4" />
               </video>
               <figcaption class="demo-video-caption">
-                O fluxo de uma encomenda no Sysgate: registro na portaria, aviso
-                no app do morador e retirada com QR Code.
+                Um passeio pelas telas do Sysgate: portal da portaria e do
+                síndico, app do morador e app de serviços.
               </figcaption>
             </figure>
 
@@ -842,20 +839,9 @@
       };
       playWhenVisible(document.getElementById("demoVideo"), 0.35);
 
-      const appVideo = document.getElementById("appVideo");
-      playWhenVisible(appVideo, 0.4);
-
-      // Som do vídeo do app do morador
-      const soundBtn = document.getElementById("appVideoSound");
-      soundBtn.addEventListener("click", () => {
-        appVideo.muted = !appVideo.muted;
-        if (!appVideo.muted) appVideo.play().catch(() => {});
-        soundBtn.setAttribute("aria-pressed", String(!appVideo.muted));
-        document.getElementById("appVideoSoundLabel").textContent = appVideo.muted ? "Ativar som" : "Silenciar";
-        document.getElementById("appVideoSoundIcon").innerHTML = appVideo.muted
-          ? '<use href="#i-volume-x"></use>'
-          : '<use href="#i-volume"></use>';
-      });
+      playWhenVisible(document.getElementById("appVideo"), 0.4);
+      playWhenVisible(document.getElementById("portalVideo"), 0.3);
+      playWhenVisible(document.getElementById("servicosVideo"), 0.3);
 
       // Funcionalidades: um item aberto por vez e tela correspondente
       const features = document.querySelectorAll("#featureList .feature");
