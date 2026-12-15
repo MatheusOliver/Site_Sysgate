@@ -1,7 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [{ "source": "/jornal/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }],
   "rewrites": [
+    { "source": "/jornal/:caminho*", "destination": "https://ennxcfpgqwlgzydpvzyi.supabase.co/storage/v1/object/public/jornais/:caminho*" },
     { "source": "/cadastro-meraki-patriani", "destination": "/cadastro-morador" },
     { "source": "/cadastro-portal-jardim-das-petunias", "destination": "/cadastro-morador" },
     { "source": "/cadastro-recantos-dos-jacarandas", "destination": "/cadastro-morador" },
