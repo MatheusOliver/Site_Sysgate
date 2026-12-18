@@ -11,6 +11,7 @@
     { "source": "/cadastro-alameda-dos-flamboyants", "destination": "/atualizacao-morador" }
   ],
   "redirects": [
+    { "source": "/servicos-apk", "destination": "https://drive.google.com/uc?export=download&id=1KNED5nozjflJWG64t17kw6QX4Qj7fSbr", "permanent": false },
     { "source": "/politica-de-privacidade", "destination": "/privacidade.html", "permanent": true },
     { "source": "/planos", "destination": "/", "permanent": true },
     { "source": "/licencas", "destination": "/", "permanent": true },
